@@ -6,6 +6,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.time.LocalDate;
+import java.time.LocalDate;
+import java.time.Period;
 
 @Entity
 @Table(name = "etudiants_db")
@@ -26,4 +28,8 @@ public class Etudiant {
 
     @Column(name = "date_naissance", nullable = false)
     private LocalDate dateNaissance;
+
+    public int age() {
+        return Period.between(this.dateNaissance, LocalDate.now()).getYears();
+    }
 }

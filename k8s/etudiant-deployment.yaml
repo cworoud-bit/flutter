@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etudiant-api
+spec:
+  replicas: 2  # 2 réplicas pour la haute disponibilité
+  selector:
+    matchLabels:
+      app: etudiant-api
+  template:
+    metadata:
+      labels:
+        app: etudiant-api
+    spec:
+      containers:
+        - name: etudiant-api
+          image: ton-username/etudiant-service:1.0  # Remplace par ton image Docker Hub
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/etudiants_db
+            - name: SPRING_DATASOURCE_USERNAME
+              value: postgres
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: postgres123
+            - name: SPRING_DATA_REDIS_HOST
+              value: redis
+            - name: SPRING_DATA_REDIS_PORT
+              value: "6379"
+            - name: SPRING_JPA_HIBERNATE_DDL_AUTO
+              value: update
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: etudiant-api
+spec:
+  selector:
+    app: etudiant-api
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080  # Port exposé sur le node
+  type: NodePort

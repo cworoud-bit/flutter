@@ -8,6 +8,10 @@ services:
       POSTGRES_PASSWORD: postgres123
     ports:
       - "5432:5432"
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
 
   api:
     build: . # Nom de ton dossier API
@@ -16,6 +20,7 @@ services:
       - "8081:8081"
     depends_on:
       - db
+      - redis
     environment:
       - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/etudiants_db
       - SPRING_DATASOURCE_USERNAME=postgres
