@@ -1,0 +1,11 @@
+name: mobile_app
+description: Application de gestion des étudiants.
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.11.0 <4.0.0' # Ajoute cette section cruciale
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.1.0
